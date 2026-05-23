@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Guitar | Calibración y Afinación</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #090a12;
+        --surface: rgba(255, 255, 255, 0.06);
+        --surface-strong: rgba(255, 255, 255, 0.1);
+        --border: rgba(255, 255, 255, 0.12);
+        --accent: #c8f135;
+        --accent2: #4cc9f0;
+        --text: #eef1ff;
+        --text-muted: #9aa0bb;
+        --success: #06d6a0;
+        --warning: #ffd166;
+        --danger: #ff4d6d;
+        --shadow: 0 24px 60px rgba(0, 0, 0, 0.24);
+        --radius: 24px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(circle at top, rgba(76, 201, 240, 0.12), transparent 18%),
+          linear-gradient(180deg, #08090f 0%, #0f1220 54%, #0b0c12 100%);
+        color: var(--text);
+        font-family: 'Space Grotesk', sans-serif;
+        line-height: 1.65;
+      }
+
+      .page {
+        width: min(1180px, 100%);
+        margin: 0 auto;
+        padding: 28px 24px 40px;
+      }
+
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 20px 24px;
+        border-radius: 30px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        position: sticky;
+        top: 16px;
+        backdrop-filter: blur(14px);
+        margin-bottom: 26px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand strong {
+        font-size: 1.15rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .brand span {
+        font-size: 0.8rem;
+        color: var(--accent);
+        letter-spacing: 0.22em;
+      }
+
+      .menu {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .menu a {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.92rem;
+        border-radius: 999px;
+        padding: 10px 16px;
+        transition: all 0.2s ease;
+      }
+
+      .menu a.active,
+      .menu a:hover {
+        color: var(--accent);
+        background: rgba(200, 241, 53, 0.12);
+      }
+
+      .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        border-radius: 999px;
+        padding: 12px 20px;
+        background: var(--accent);
+        color: #090a12;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: none;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 360px;
+        gap: 28px;
+        align-items: center;
+        margin-bottom: 36px;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(2.8rem, 4vw, 4.8rem);
+        line-height: 0.95;
+        margin-bottom: 18px;
+      }
+
+      .hero-copy p {
+        max-width: 620px;
+        color: var(--text-muted);
+        margin-bottom: 26px;
+      }
+
+      .hero-copy .badge-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        border-radius: 999px;
+        padding: 8px 14px;
+        font-size: 0.8rem;
+        background: rgba(76, 201, 240, 0.1);
+        color: var(--accent2);
+        border: 1px solid rgba(76, 201, 240, 0.2);
+      }
+
+      .hero-panel {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 28px;
+        padding: 26px;
+        box-shadow: var(--shadow);
+      }
+
+      .hero-panel h3 {
+        margin: 0 0 18px;
+        font-size: 1rem;
+        text-transform: uppercase;
+        letter-spacing: 0.16em;
+        color: var(--accent2);
+      }
+
+      .hero-panel .stat {
+        display: grid;
+        gap: 18px;
+      }
+
+      .stat-card {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.02);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .stat-card strong {
+        display: block;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      .stat-card span {
+        display: block;
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: var(--text);
+      }
+
+      .section {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid var(--border);
+        border-radius: 30px;
+        padding: 34px;
+        margin-bottom: 28px;
+        box-shadow: var(--shadow);
+      }
+
+      .section h2 {
+        margin-top: 0;
+        margin-bottom: 12px;
+        font-size: 2rem;
+        letter-spacing: -0.04em;
+      }
+
+      .section p {
+        color: var(--text-muted);
+        margin-bottom: 24px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+      }
+
+      .panel-card {
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 24px;
+        padding: 24px;
+      }
+
+      .panel-card h3 {
+        margin: 0 0 10px;
+        color: var(--accent);
+        font-size: 1rem;
+      }
+
+      .panel-card p,
+      .panel-card li {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+      }
+
+      .panel-card ul {
+        padding-left: 18px;
+        margin: 0;
+      }
+
+      .status-pill {
+        display: inline-flex;
+        gap: 8px;
+        align-items: center;
+        padding: 9px 14px;
+        border-radius: 999px;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.03);
+        font-size: 0.82rem;
+      }
+
+      .tuner-grid {
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 22px;
+        margin-top: 24px;
+      }
+
+      .tuner-card {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 26px;
+        padding: 28px;
+      }
+
+      .tuner-card h4 {
+        margin-top: 0;
+        margin-bottom: 10px;
+        font-size: 1rem;
+        color: var(--accent);
+      }
+
+      .dial {
+        width: 100%;
+        height: 190px;
+        border-radius: 28px;
+        background: radial-gradient(circle at top, rgba(200, 241, 53, 0.16), transparent 48%),
+          linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: grid;
+        place-items: center;
+        margin-bottom: 20px;
+      }
+
+      .dial strong {
+        display: block;
+        font-size: 3.25rem;
+        color: var(--accent);
+      }
+
+      .dial span {
+        display: block;
+        color: var(--text-muted);
+        margin-top: 8px;
+      }
+
+      .range {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+
+      .range-card {
+        flex: 1;
+        min-width: 170px;
+        padding: 14px 16px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .range-card strong {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--text-muted);
+        font-size: 0.85rem;
+      }
+
+      .range-card span {
+        font-size: 1.2rem;
+        color: var(--text);
+        font-weight: 700;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 16px;
+      }
+
+      .step {
+        display: grid;
+        gap: 10px;
+        padding: 18px 20px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .step strong {
+        color: var(--accent);
+        font-size: 0.95rem;
+      }
+
+      .step p {
+        margin: 0;
+        color: var(--text-muted);
+      }
+
+      .section-footer {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        border-radius: 999px;
+        padding: 10px 16px;
+        background: rgba(76, 201, 240, 0.08);
+        border: 1px solid rgba(76, 201, 240, 0.2);
+        color: var(--accent2);
+        font-size: 0.82rem;
+      }
+
+      .notes {
+        color: var(--text-muted);
+        font-size: 0.93rem;
+      }
+
+      .callout {
+        margin-top: 14px;
+        padding: 18px 20px;
+        border-radius: 22px;
+        background: rgba(200, 241, 53, 0.08);
+        border: 1px solid rgba(200, 241, 53, 0.16);
+        color: var(--text);
+      }
+
+      @media (max-width: 900px) {
+        .hero {
+          grid-template-columns: 1fr;
+        }
+
+        .tuner-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 680px) {
+        .header,
+        .hero-panel,
+        .section {
+          padding: 22px;
+        }
+
+        .menu {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header class="header">
+        <div class="brand">
+          <strong>Guitar</strong>
+          <span>beta</span>
+        </div>
+        <nav class="menu" aria-label="Navegación principal">
+          <a href="#inicio" class="active">Inicio</a>
+          <a href="#calibracion">Calibración</a>
+          <a href="#afinacion">Afinación</a>
+          <a href="#historial">Historial</a>
+        </nav>
+        <a class="btn-primary" href="#calibracion">Comenzar</a>
+      </header>
+
+      <section id="inicio" class="hero">
+        <div class="hero-copy">
+          <span class="badge">Interfaz usuario</span>
+          <h1>Calibra y afina tu guitarra con una guía visual clara</h1>
+          <p>
+            Accede a un panel de control donde el sistema muestra el estado de
+            la acción de las cuerdas y la afinación en tiempo real. Guitar está
+            pensado para que un guitarrista pueda calibrar, afinar y guardar
+            sesiones sin perderse en datos técnicos.
+          </p>
+          <div class="badge-row">
+            <span class="badge">Inicio intuitivo</span>
+            <span class="badge">Calibración paso a paso</span>
+            <span class="badge">Afinador visual</span>
+          </div>
+          <div class="section-footer">
+            <a class="btn-primary" href="#calibracion">Ir a calibración</a>
+            <span class="chip">Usuario: guitarrista</span>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Resumen rápido">
+          <h3>Resumen de la sesión</h3>
+          <div class="stat">
+            <div class="stat-card">
+              <strong>Estado del hardware</strong>
+              <span>Conectado</span>
+            </div>
+            <div class="stat-card">
+              <strong>Acción actual</strong>
+              <span>1.8 mm</span>
+            </div>
+            <div class="stat-card">
+              <strong>Nota detectada</strong>
+              <span>D3</span>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section id="calibracion" class="section">
+        <h2>Calibración física de la guitarra</h2>
+        <p>
+          El usuario puede ver el valor de distancia entre cuerda y diapasón,
+          el rango aceptable y la acción recomendada para cada cuerda.
+        </p>
+
+        <div class="grid-2">
+          <div class="panel-card">
+            <h3>Sensor de acción</h3>
+            <p>
+              El sensor láser mide la distancia en el traste 12. Este valor
+              define si la acción de las cuerdas está dentro del rango ideal.
+            </p>
+            <div class="dial" aria-hidden="true">
+              <strong>1.80 mm</strong>
+              <span>Rango aceptable: 1.5 mm – 2.5 mm</span>
+            </div>
+            <div class="range">
+              <div class="range-card">
+                <strong>Última medición</strong>
+                <span>1.80 mm</span>
+              </div>
+              <div class="range-card">
+                <strong>Estado</strong>
+                <span style="color: var(--success);">Correcto</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Guía paso a paso</h3>
+            <div class="timeline">
+              <div class="step">
+                <strong>1. Coloca la guitarra</strong>
+                <p>Apoya la guitarra en la mesa y selecciona la cuerda activa.</p>
+              </div>
+              <div class="step">
+                <strong>2. Mide la acción</strong>
+                <p>El sensor calcula la distancia y presenta el valor en pantalla.</p>
+              </div>
+              <div class="step">
+                <strong>3. Ajusta según rango</strong>
+                <p>Gira la clavija si el valor se encuentra fuera del rango.</p>
+              </div>
+              <div class="step">
+                <strong>4. Avanza a afinación</strong>
+                <p>Una vez calibrada, continúa con el afinador acústico.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="afinacion" class="section">
+        <h2>Afinación acústica</h2>
+        <p>
+          Después de calibrar la acción de las cuerdas, el usuario puede afinar
+          cada cuerda con retroalimentación sonora y visual en el mismo flujo.
+        </p>
+
+        <div class="grid-2">
+          <div class="tuner-card">
+            <h4>Indicador de nota</h4>
+            <div class="dial">
+              <strong>D</strong>
+              <span>Frecuencia detectada 146.8 Hz</span>
+            </div>
+            <div class="range">
+              <div class="range-card">
+                <strong>Objetivo</strong>
+                <span>146.83 Hz</span>
+              </div>
+              <div class="range-card">
+                <strong>Desviación</strong>
+                <span style="color: var(--warning);">-0.05 Hz</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tuner-card">
+            <h4>Estado de afinación</h4>
+            <p>
+              Presenta si la cuerda está grave, afinada o aguda. El botón guia al
+              usuario para continuar con la siguiente cuerda.
+            </p>
+            <div class="status-pill">
+              <span>🟡 Fuera de rango</span>
+            </div>
+            <div class="range" style="margin-top: 20px;">
+              <div class="range-card">
+                <strong>Cuerda actual</strong>
+                <span>D3</span>
+              </div>
+              <div class="range-card">
+                <strong>Siguiente paso</strong>
+                <span>Gira la clavija</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="historial" class="section">
+        <h2>Historial de sesiones</h2>
+        <p>
+          El usuario puede consultar resultados anteriores y comparar valores de
+          calibración y afinación de sesiones previas.
+        </p>
+        <div class="grid-2">
+          <div class="panel-card">
+            <h3>Sesión reciente</h3>
+            <ul>
+              <li>Calibración correcta: 6 cuerdas</li>
+              <li>Afinación final: 82.41 Hz - 329.63 Hz</li>
+              <li>Duración: 4 min</li>
+            </ul>
+          </div>
+          <div class="panel-card">
+            <h3>Resumen de valores</h3>
+            <ul>
+              <li>E2: 82.4 Hz</li>
+              <li>A2: 110.0 Hz</li>
+              <li>D3: 146.8 Hz</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+    <script>
+      const links = document.querySelectorAll('.menu a');
+      links.forEach((link) => {
+        link.addEventListener('click', () => {
+          links.forEach((item) => item.classList.remove('active'));
+          link.classList.add('active');
+        });
+      });
+    </script>
+  </body>
+</html>
